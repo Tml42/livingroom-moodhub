@@ -5,7 +5,7 @@ package Moodhub
 //  Customer Wishlist translated Requirements
 //  ###########################################################################
 CustomerReq Light {
-    description = "The moodbuh shall be able to controll and operate lights"
+    description = "The moodhub shall be able to controll and operate lights"
     priority    = CustomerPriority.Important
 }
 
