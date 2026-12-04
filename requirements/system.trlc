@@ -1,0 +1,45 @@
+package Moodhub
+
+
+//  ###########################################################################
+//  Customer Wishlist translated Requirements
+//  ###########################################################################
+CustomerReq Light {
+    description = "The moodbuh shall be able to controll and operate lights"
+    priority    = CustomerPriority.Important
+}
+
+CustomerReq Sound {
+    description = "The moodhub shall be able to play sounds"
+    priority    = CustomerPriority.LikeToHave
+}
+
+CustomerReq Wind {
+    description = "The moodhub shall be able to controll fans"
+    priority    = CustomerPriority.LikeToHave
+}
+
+CustomerReq HomeAutomation {
+    description = "The moodhub shall be able to interact with hoe automation"
+    priority    = CustomerPriority.WouldBeNice
+}
+
+CustomerReq Drones {
+    description = "The moodhub shall be able to controll drones."
+    priority    = CustomerPriority.WouldBeNice
+}
+
+CustomerReq Temperatur {
+    description = "The moodhub shall be able to controll the room temperature"
+    priority    = CustomerPriority.IfTimeIsLeft
+}
+
+CustomerReq Smell {
+    description = "The moodhub shall be able to rpoduce smells"
+    priority    = CustomerPriority.IfTimeIsLeft
+}
+
+
+//  ###########################################################################
+//  System Requirements
+//  ###########################################################################

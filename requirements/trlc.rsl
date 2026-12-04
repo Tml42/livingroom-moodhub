@@ -1,0 +1,51 @@
+package Moodhub
+
+
+//  ###########################################################################
+//  The project basic definitions and declarations
+//  ###########################################################################
+enum CustomerPriority {
+  Important     "Needs to be done, the strictly necessary or epic stuff"
+  LikeToHave    "The fun/cool stuff to shine"
+  WouldBeNice   "I would enjoy this but not strictly required"
+  IfTimeIsLeft  "To be complete or I don't need it right now"
+}
+
+enum  Mood {
+  Light       "Everything which is related to light controll"
+  Sound       "Sound related mood elements"
+  Climate     "Wind, temperature, AC nStuff"
+  
+  nStuff      "For the rest"
+}
+
+abstract type Base_Requirement {
+  description                   String
+  tags                optional  String [1 .. *]
+}
+
+
+//  ###########################################################################
+//  Customer scope related definitions
+//  ###########################################################################
+type CustomerReq extends Base_Requirement {
+  priority            optional  CustomerPriority
+}
+
+
+//  ###########################################################################
+//  System related definitions
+//  ###########################################################################
+type SysReq extends Base_Requirement {
+  moodtype            optional  Mood
+  derived_from        CustomerReq
+}
+
+
+//  ###########################################################################
+//  System related definitions
+//  ###########################################################################
+type SoftwareReq extends Base_Requirement {
+  moodtype            optional  Mood
+  derived_from        SysReq
+}
