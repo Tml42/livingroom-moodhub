@@ -2,44 +2,78 @@ package Moodhub
 
 
 //  ###########################################################################
-//  Customer Wishlist translated Requirements
+//  Customer Wishlist (wl) translated into Requirements
 //  ###########################################################################
-CustomerReq Light {
+CustomerReq wlLight {
     description = "The moodhub shall be able to controll and operate lights"
+    note        = "Additionally it should be possible to controll multiple channels at the same time. This allows to use mltiple light characterstics (color, different whites, uv, etc.) to mood."
     priority    = CustomerPriority.Important
 }
 
-CustomerReq Sound {
+CustomerReq wlSound {
     description = "The moodhub shall be able to play sounds"
+    note        = ""
     priority    = CustomerPriority.LikeToHave
 }
 
-CustomerReq Wind {
+CustomerReq wlWind {
     description = "The moodhub shall be able to controll fans"
     priority    = CustomerPriority.LikeToHave
 }
 
-CustomerReq HomeAutomation {
-    description = "The moodhub shall be able to interact with hoe automation"
+CustomerReq wlHomeAutomation {
+    description = "The moodhub shall be able to interact with home automation"
     priority    = CustomerPriority.WouldBeNice
 }
 
-CustomerReq Drones {
+CustomerReq wlDrones {
     description = "The moodhub shall be able to controll drones."
     priority    = CustomerPriority.WouldBeNice
 }
 
-CustomerReq Temperatur {
+CustomerReq wlTemperatur {
     description = "The moodhub shall be able to controll the room temperature"
     priority    = CustomerPriority.IfTimeIsLeft
 }
 
-CustomerReq Smell {
+CustomerReq wlSmell {
     description = "The moodhub shall be able to rpoduce smells"
     priority    = CustomerPriority.IfTimeIsLeft
 }
 
 
 //  ###########################################################################
-//  System Requirements
+//  System Requirements (sys)
 //  ###########################################################################
+SysReq sysLight {
+    description     = "The MH shall be able to controll lights"
+    moodtype        = Mood.Light
+    derived_from    = wlLight
+}
+
+SysReq sysLight_Channels {
+    description     = "The MH shall be able to controll multiple light channels in parallel"
+    moodtype        = Mood.Light
+    derived_from    = wlLight
+}
+
+SysReq sysLight_Types {
+    description     = "The MH shall be able to controll different light types (white, color, etc.)"
+    moodtype        = Mood.Light
+    derived_from    = wlLight
+}
+
+SysReq sysLight_ChannelTypes {
+    description     = "Every channel controlls only one type of light"
+    note            = "If it necessary to used the aspects of different light systems (color, White, etc.) you need to drive at least one channel per light type/system."
+    moodtype        = Mood.Light
+    derived_from    = wlLight
+}
+
+
+
+SysReq sysSound {
+    description     = "The MH shall be able to play sounds"
+    moodtype        = Mood.Sound
+    derived_from    = wlSound
+}

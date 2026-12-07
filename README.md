@@ -7,7 +7,7 @@ Is aim is to develop a control hub for the living room to create different moods
 
 # Customer Wishlist / Requirements
 We have a list of like-to-have features for the mood hub:
-+ Support of various ways to set the mood. This can include/cover:
++ Support of various ways/channels to set the mood. This includes/covers but limited to:
   + Light
   + Sound
   + Wind
@@ -16,7 +16,7 @@ We have a list of like-to-have features for the mood hub:
   + Temperature
   + Smell
   + etc.
-+ Support of subchannels for every mood. For example:
++ Support of multiple channels for every mood.
   + Different light areas/modules
   + Ambient background sound
   + Event triggered sound effects
@@ -48,3 +48,5 @@ If you are using VSCode the use of the [TRLC VSCode Extension](https://github.co
 ## System Requirements
 The formalized customer wish list as also the derived system requirements (both in TRLC notation) can be found [here](./requirements/system.trlc).
 
+
+(Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned) ; (& d:\Projekte\Prjs\livingroom-moodhub\.venv\Scripts\Activate.ps1)

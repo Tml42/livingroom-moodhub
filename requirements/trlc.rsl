@@ -6,9 +6,9 @@ package Moodhub
 //  ###########################################################################
 enum CustomerPriority {
   Important     "Needs to be done, the strictly necessary or epic stuff"
-  LikeToHave    "The fun/cool stuff to shine"
+  LikeToHave    "The additional fun/cool stuff to shine"
   WouldBeNice   "I would enjoy this but not strictly required"
-  IfTimeIsLeft  "To be complete or I don't need it right now"
+  IfTimeIsLeft  "To ake eh featureset complete but I really don't need it right now"
 }
 
 enum  Mood {
@@ -19,8 +19,16 @@ enum  Mood {
   nStuff      "For the rest"
 }
 
-abstract type Base_Requirement {
+
+abstract type  ItemTracker {
+  parent_hash         optional  String  // Holds the hash of a linked item (derived from), used to detect changes
+  suspect             optional  Boolean // If the hash changes suspect is set to true
+}
+
+
+abstract type BaseRequirement extends ItemTracker {
   description                   String
+  note                optional  String
   tags                optional  String [1 .. *]
 }
 
@@ -28,7 +36,7 @@ abstract type Base_Requirement {
 //  ###########################################################################
 //  Customer scope related definitions
 //  ###########################################################################
-type CustomerReq extends Base_Requirement {
+type CustomerReq extends BaseRequirement {
   priority            optional  CustomerPriority
 }
 
@@ -36,7 +44,7 @@ type CustomerReq extends Base_Requirement {
 //  ###########################################################################
 //  System related definitions
 //  ###########################################################################
-type SysReq extends Base_Requirement {
+type SysReq extends BaseRequirement {
   moodtype            optional  Mood
   derived_from        CustomerReq
 }
@@ -45,7 +53,7 @@ type SysReq extends Base_Requirement {
 //  ###########################################################################
 //  System related definitions
 //  ###########################################################################
-type SoftwareReq extends Base_Requirement {
+type SoftwareReq extends BaseRequirement {
   moodtype            optional  Mood
   derived_from        SysReq
 }
